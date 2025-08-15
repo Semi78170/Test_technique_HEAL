@@ -16,15 +16,15 @@ test('test api', async ({ request }) => {
   expect(donnees.data).toBeDefined();
   
   const nombre = donnees.data.length;
-  console.log('Nombre d\'utilisateurs:', nombre);
+  console.log('Nombre de users:', nombre);
 
   if (donnees.data.length > 0) {
     const premier = donnees.data[0];
-    console.log('Premier utilisateur:', premier);
+    console.log('Premier user:', premier);
     console.log('Email:', premier.email);
   }
 
-  console.log('2. Création d\'un utilisateur...');
+  console.log('2. Création d\'un user...');
   
   const new_user = {
     name: "Semi Kenkwa",

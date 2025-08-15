@@ -24,12 +24,15 @@ npx playwright install
 
 ```
 projet/
-├── tests/
-│   ├── ui.spec.ts          # Test UI - Formulaire de pratique
-│   └── api.spec.ts         # Test API - Utilisateurs
-├── playwright.config.ts    # Configuration Playwright
-├── package.json           # Dépendances
-└── README.md             # Ce fichier
+|- tests/
+│   |- ui.spec.ts          # Test UI - Formulaire de pratique
+|   |- api.spec.ts         # Test API - Utilisateurs
+|- playwright.config.ts    # Configuration Playwright
+|- package.json           # Dépendances
+|- README.md
+|- .gitignore           # Fichiers à ignorer
+|- semiramis.jpg        # Image pour l'upload
+|- test-simple.png      # Capture d'écran de test  
 ```
 
 ## Exécution des tests
@@ -49,6 +52,11 @@ npm run test:ui
 npm run test:api
 ```
 
+### Tests en mode visible (headed)
+```bash
+npm run test:headed
+```
+
 ### Voir le rapport HTML
 ```bash
 npm run report
@@ -60,9 +68,9 @@ npm run report
 - Automatise le formulaire de pratique sur demoqa.com
 - Génère des fausses données avec faker
 - Remplit les champs de base (nom, email, téléphone, adresse)
-- Sélectionne le genre, la date de naissance, les matières et hobbies
+- Sélectionne le genre, la date de naissance, les matières, les hobbies et état/ville
+- Upload d'image
 - Soumet le formulaire et vérifie la modal de confirmation
-- Note : Upload d'image et sélection état/ville peuvent avoir des problèmes
 
 ### Test API (api.spec.ts)
 - Récupère une liste d'utilisateurs (GET)
@@ -75,11 +83,3 @@ npm run report
 - **TypeScript** : Langage de programmation
 - **@faker-js/faker** : Génération de fausses données
 - **Node.js** : Environnement d'exécution
-
-## Notes
-
-- L'API reqres.in est en lecture seule, donc le POST retourne 401 (normal)
-- Le test UI peut avoir des problèmes d'interception de clics sur certains éléments
-- Les tests sont écrits avec une syntaxe simple et basique
-- Upload d'image : implémenté mais commenté dans le code
-- État et ville : peuvent causer des problèmes d'interception 

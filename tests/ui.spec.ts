@@ -21,33 +21,36 @@ test('test', async ({ page }) => {
   await page.fill('#userNumber', telephone);
   await page.fill('#currentAddress', adresse);
 
-  // Cliquer sur le label du genre (Male)
-  await page.click('label[for="gender-radio-1"]');
+  await page.click('label[for="gender-radio-2"]');
 
   await page.click('#dateOfBirthInput');
   await page.waitForTimeout(1000);
   await page.selectOption('.react-datepicker__year-select', '2002');
   await page.selectOption('.react-datepicker__month-select', 'March');
-  // Cliquer sur le jour 15 (plus fiable)
   await page.click('.react-datepicker__day--015');
 
   await page.click('#subjectsInput');
   await page.fill('#subjectsInput', 'Maths');
   await page.press('#subjectsInput', 'Enter');
 
-  // Hobbies - utiliser les labels
-  await page.click('label[for="hobbies-checkbox-1"]'); // Sports
-  await page.click('label[for="hobbies-checkbox-2"]'); // Reading
+  await page.click('label[for="hobbies-checkbox-1"]');
+  await page.click('label[for="hobbies-checkbox-2"]');
 
-  // const fileChooserPromise = page.waitForEvent('filechooser');
-  // await page.click('#uploadPicture');
-  // const fileChooser = await fileChooserPromise;
-  // await fileChooser.setFiles('test-image.jpg');
+  const file = page.waitForEvent('filechooser');
+  await page.click('#uploadPicture');
+  const fileChooser = await file;
+  await fileChooser.setFiles('semiramis.jpg');
 
-  /*await page.click('#state');
-  await page.click('text=NCR');
+
+  await page.click('#state');
+  await page.waitForTimeout(1000);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  
   await page.click('#city');
-  await page.click('text=Delhi');*/
+  await page.waitForTimeout(1000);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
 
   await page.click('#submit');
 
@@ -59,6 +62,6 @@ test('test', async ({ page }) => {
   const modalText = await modal.textContent();
   console.log('Contenu de la modal:', modalText);
 
-  await page.click('#closeLargeModal');
+  await page.keyboard.press('Escape');
 
 });
